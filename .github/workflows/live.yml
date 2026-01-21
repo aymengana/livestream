@@ -1,0 +1,17 @@
+name: Global Ghost Stream Pro
+on:
+  workflow_dispatch:
+jobs:
+  broadcast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      
+      - name: Start Ultimate Anti-Ban Stream
+        run: |
+          ffmpeg -re -i "http://top.cloud-ip.cc:2052/gana128/gana/55274" \
+          -vf "hflip,rotate=2*PI/180:fillcolor=black,hue=s=1.6:h=5,noise=all_seed=666:all_strength=12,unsharp=5:5:1.0:5:5:0.0,drawbox=x=W-220:y=10:w=200:h=70:color=black@1:t=fill,scale=1280:720,fps=30" \
+          -af "aresample=async=1,asetrate=44100*1.10,atempo=0.9090,volume=1.8,equalizer=f=1000:width_type=h:width=100:g=-15,lowpass=f=3000" \
+          -c:v libx264 -preset fast -crf 18 -g 60 -b:v 4000k -maxrate 4500k -bufsize 9000k \
+          -c:a aac -b:a 128k -ar 44100 -f flv "rtmps://live-api-s.facebook.com:443/rtmp/FB-1359337002899315-0-Ab4MELktD5ICY5KevsSZZ3KT"
